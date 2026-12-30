@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Contact · Sol Onyx</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/site.css">
+<style>
+  :root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+  body{margin:0}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="media.html">Media</a>
+      <a href="epk.html">EPK</a>
+      <a href="tour.html">Tour</a>
+      <a href="contact.html" aria-current="page">Contact</a>
+      <a href="store.html">Store</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="wrap column stage">
+    <img class="sun" src="img/sun.png" alt="" aria-hidden="true" width="560" height="560">
+    <h1 class="page-title">Contact</h1>
+  </section>
+
+  <section class="wrap column release" aria-labelledby="details-h">
+    <h2 class="section-title" id="details-h" hidden>Contact details</h2>
+    <div class="contact-grid">
+      <div class="contact-block">
+        <h3>Management</h3>
+        <p class="name">Naomi Elizabeth</p>
+        <p><a href="tel:+61488998229">0488 998 229</a></p>
+        <p><a href="mailto:info@solonyx.com.au">info@solonyx.com.au</a></p>
+      </div>
+      <div class="contact-block">
+        <h3>Booking</h3>
+        <p class="name">Naomi Elizabeth</p>
+        <p><a href="tel:+61488998229">0488 998 229</a></p>
+        <p><a href="mailto:info@solonyx.com.au">info@solonyx.com.au</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap column release" aria-labelledby="form-h">
+    <h2 class="section-title" id="form-h">Get In Touch</h2>
+
+    <form class="contact-form" id="contact-form" name="contact" method="POST"
+          data-netlify="true" netlify-honeypot="company">
+      <input type="hidden" name="form-name" value="contact">
+      <p hidden><label>Leave this empty: <input name="company"></label></p>
+
+      <div class="field">
+        <label for="first-name">First name *</label>
+        <input id="first-name" name="first-name" type="text" autocomplete="given-name" required>
+      </div>
+
+      <div class="field">
+        <label for="last-name">Last name</label>
+        <input id="last-name" name="last-name" type="text" autocomplete="family-name">
+      </div>
+
+      <div class="field">
+        <label for="phone">Phone</label>
+        <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="04xx xxx xxx">
+      </div>
+
+      <div class="field">
+        <label for="email">Email *</label>
+        <input id="email" name="email" type="email" autocomplete="email" required>
+      </div>
+
+      <label class="field-check">
+        <input id="newsletter" name="newsletter" type="checkbox" value="yes">
+        <span>Yes, subscribe me to your newsletter.</span>
+      </label>
+
+      <button class="submit" type="submit">Submit</button>
+      <p class="form-note" id="form-note" hidden></p>
+    </form>
+  </section>
+
+  <section class="wrap column release" aria-labelledby="follow-h">
+    <p class="follow" id="follow-h">Follow us on:</p>
+    <nav class="socials" aria-label="Social links">
+      <a href="https://www.facebook.com/profile.php?id=61552508521690">Facebook</a>
+      <a href="https://www.instagram.com/sol_onyx_official">Instagram</a>
+      <a href="http://www.youtube.com/@SolOnyxband">YouTube</a>
+      <a href="https://open.spotify.com/artist/3Os6pzs0MQRzPbfwWPoi1q">Spotify</a>
+      <a href="http://tiktok.com/@sol.onyx">TikTok</a>
+    </nav>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <p class="foot-legal">© 2026 Sol Onyx · <a href="mailto:info@solonyx.com.au">info@solonyx.com.au</a></p>
+    <p class="foot-legal foot-by">Powered by Mills Digital Pty Ltd</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var burger=document.getElementById('burger'),nav=document.getElementById('nav');
+  if(!burger||!nav)return;
+  function setOpen(o){
+    nav.dataset.open=o?'true':'false';
+    burger.setAttribute('aria-expanded',o?'true':'false');
+    burger.textContent=o?'Close':'Menu';
+  }
+  burger.addEventListener('click',function(){setOpen(nav.dataset.open!=='true')});
+  nav.addEventListener('click',function(e){if(e.target.tagName==='A')setOpen(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')setOpen(false)});
+})();
+
+(function(){
+  var form = document.getElementById('contact-form');
+  var note = document.getElementById('form-note');
+  if(!form || !note) return;
+  var button = form.querySelector('.submit');
+
+  function say(text){ note.textContent = text; note.hidden = false; }
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    if(!form.reportValidity()) return;
+
+    button.disabled = true;
+    say('Sending…');
+
+    var data = new URLSearchParams(new FormData(form)).toString();
+
+    fetch('/', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+      body: data
+    }).then(function(res){
+      if(!res.ok) throw new Error('bad status');
+      form.reset();
+      button.disabled = false;
+      say('Thanks — your message is on its way. We will be in touch.');
+    }).catch(function(){
+      button.disabled = false;
+      say('This form sends once the site is live on its own address. In the meantime, email info@solonyx.com.au or call 0488 998 229.');
+    });
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Store · Sol Onyx</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/site.css">
+<style>
+  :root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+  body{margin:0}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="media.html">Media</a>
+      <a href="epk.html">EPK</a>
+      <a href="tour.html">Tour</a>
+      <a href="contact.html">Contact</a>
+      <a href="store.html" aria-current="page">Store</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="wrap column stage">
+    <h1 class="page-title">Store</h1>
+    <img class="sun" src="img/sun.png" alt="" aria-hidden="true" width="560" height="560">
+  </section>
+
+  <section class="wrap column release" aria-labelledby="merch-h">
+    <h2 class="section-title" id="merch-h">Merch</h2>
+    <div>
+      <p class="copy">CDs, shirts and hoodies are available at every Sol Onyx show. The online store is on its way — until then, email <a href="mailto:info@solonyx.com.au">info@solonyx.com.au</a> for anything you want posted.</p>
+    </div>
+    <p class="out-now">Coming Soon</p>
+  </section>
+
+  <section class="wrap column release" aria-labelledby="music-h">
+    <h2 class="section-title" id="music-h">Music</h2>
+    <img class="cover" src="img/aqua-atra-ep.jpg" alt="Aqua Atra EP artwork" width="1000" height="1000">
+    <div class="btn-row">
+      <a class="listen" href="https://open.spotify.com/artist/3Os6pzs0MQRzPbfwWPoi1q" target="_blank" rel="noopener">Listen Now</a>
+    </div>
+  </section>
+
+  <section class="wrap column release" aria-labelledby="follow-h">
+    <p class="follow" id="follow-h">Follow us on:</p>
+    <nav class="socials" aria-label="Social links">
+      <a href="https://www.facebook.com/profile.php?id=61552508521690">Facebook</a>
+      <a href="https://www.instagram.com/sol_onyx_official">Instagram</a>
+      <a href="http://www.youtube.com/@SolOnyxband">YouTube</a>
+      <a href="https://open.spotify.com/artist/3Os6pzs0MQRzPbfwWPoi1q">Spotify</a>
+      <a href="http://tiktok.com/@sol.onyx">TikTok</a>
+    </nav>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <p class="foot-legal">© 2026 Sol Onyx · <a href="mailto:info@solonyx.com.au">info@solonyx.com.au</a></p>
+    <p class="foot-legal foot-by">Powered by Mills Digital Pty Ltd</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var burger=document.getElementById('burger'),nav=document.getElementById('nav');
+  if(!burger||!nav)return;
+  function setOpen(o){
+    nav.dataset.open=o?'true':'false';
+    burger.setAttribute('aria-expanded',o?'true':'false');
+    burger.textContent=o?'Close':'Menu';
+  }
+  burger.addEventListener('click',function(){setOpen(nav.dataset.open!=='true')});
+  nav.addEventListener('click',function(e){if(e.target.tagName==='A')setOpen(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')setOpen(false)});
+})();
+</script>
+</body>
+</html>

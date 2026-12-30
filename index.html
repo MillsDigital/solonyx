@@ -1,0 +1,81 @@
+<title>Sol Onyx</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Home page for Sol Onyx, a Brisbane atmospheric alternative heavy rock band. A single centred column on dark textured black: the band wordmark, the Immigrant Song single artwork with a Listen Now button, the runic wordmark, and the debut EP Aqua Atra with its artwork and description. Nav covers Home, About, Media, EPK, Tour, Contact and Store. Rebuilt to replace their Wix site.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&display=swap">
+
+<link rel="stylesheet" href="css/site.css">
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="about.html">About</a>
+      <a href="media.html">Media</a>
+      <a href="epk.html">EPK</a>
+      <a href="tour.html">Tour</a>
+      <a href="contact.html">Contact</a>
+      <a href="store.html">Store</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="wrap column stage">
+    <img class="wordmark" src="img/wordmark.png" alt="Sol Onyx" width="1400" height="435">
+    <img class="cover" src="img/immigrant-song.jpg" alt="Immigrant Song — a Sol Onyx experience" width="1000" height="1000">
+    <a class="listen" href="https://open.spotify.com/artist/3Os6pzs0MQRzPbfwWPoi1q">Listen Now</a>
+    <img class="runic" src="img/runic.png" alt="Sol Onyx in runic script" width="900" height="188">
+  </section>
+
+  <section class="wrap column release" aria-labelledby="ep-h">
+    <p class="kicker">Debut EP</p>
+    <img class="ep-logo" src="img/aqua-atra-logo.png" alt="Aqua Atra" width="450" height="600">
+    <p class="new-release">NEW RELEASE</p>
+    <p class="out-now">OUT NOW</p>
+    <img class="cover" src="img/aqua-atra-ep.jpg" alt="Aqua Atra EP artwork" width="1000" height="1000">
+    <p class="release-title" id="ep-h"><strong>AQUA ATRA</strong> – Debut EP</p>
+    <div>
+      <p class="copy">Aqua Atra defines Sol Onyx's sonic identity: ritualistic, immersive, and emotionally unfiltered.</p>
+      <p class="copy">Driven by primal rhythm and atmospheric weight, the EP moves through darkness, force, and surrender.</p>
+    </div>
+  </section>
+
+  <section class="wrap column release" aria-labelledby="follow-h">
+    <p class="follow" id="follow-h">Follow us on:</p>
+    <nav class="socials" aria-label="Social links">
+      <a href="https://www.facebook.com/profile.php?id=61552508521690">Facebook</a>
+      <a href="https://www.instagram.com/sol_onyx_official">Instagram</a>
+      <a href="http://www.youtube.com/@SolOnyxband">YouTube</a>
+      <a href="https://open.spotify.com/artist/3Os6pzs0MQRzPbfwWPoi1q">Spotify</a>
+      <a href="http://tiktok.com/@sol.onyx">TikTok</a>
+    </nav>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <p class="foot-legal">© 2026 Sol Onyx · <a href="mailto:info@solonyx.com.au">info@solonyx.com.au</a></p>
+    <p class="foot-legal foot-by">Powered by Mills Digital Pty Ltd</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var burger=document.getElementById('burger'),nav=document.getElementById('nav');
+  if(!burger||!nav)return;
+  function setOpen(o){
+    nav.dataset.open=o?'true':'false';
+    burger.setAttribute('aria-expanded',o?'true':'false');
+    burger.textContent=o?'Close':'Menu';
+  }
+  burger.addEventListener('click',function(){setOpen(nav.dataset.open!=='true')});
+  nav.addEventListener('click',function(e){if(e.target.tagName==='A')setOpen(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')setOpen(false)});
+})();
+</script>

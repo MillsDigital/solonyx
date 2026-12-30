@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tour · Sol Onyx</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/site.css">
+<style>
+  :root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+  body{margin:0}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="media.html">Media</a>
+      <a href="epk.html">EPK</a>
+      <a href="tour.html" aria-current="page">Tour</a>
+      <a href="contact.html">Contact</a>
+      <a href="store.html">Store</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="wrap column stage">
+    <h1 class="page-title">Live Performances</h1>
+    <img class="sun" src="img/sun.png" alt="" aria-hidden="true" width="560" height="560">
+  </section>
+
+  <section class="wrap column release" aria-labelledby="dates-h">
+    <h2 class="section-title" id="dates-h">Tour Dates</h2>
+    <ul class="giglist" id="giglist" hidden></ul>
+    <div id="no-dates">
+      <p class="copy">Live dates coming soon. For bookings, contact <a href="mailto:info@solonyx.com.au">info@solonyx.com.au</a></p>
+    </div>
+    <p class="out-now" id="tba">To Be Announced</p>
+  </section>
+
+  <section class="wrap column release">
+    <img class="cover" src="img/immigrant-song.jpg" alt="Immigrant Song — a Sol Onyx experience" width="1000" height="1000">
+  </section>
+
+  <section class="wrap column release" aria-labelledby="follow-h">
+    <p class="follow" id="follow-h">Follow us on:</p>
+    <nav class="socials" aria-label="Social links">
+      <a href="https://www.facebook.com/profile.php?id=61552508521690">Facebook</a>
+      <a href="https://www.instagram.com/sol_onyx_official">Instagram</a>
+      <a href="http://www.youtube.com/@SolOnyxband">YouTube</a>
+      <a href="https://open.spotify.com/artist/3Os6pzs0MQRzPbfwWPoi1q">Spotify</a>
+      <a href="http://tiktok.com/@sol.onyx">TikTok</a>
+    </nav>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <p class="foot-legal">© 2026 Sol Onyx · <a href="mailto:info@solonyx.com.au">info@solonyx.com.au</a></p>
+    <p class="foot-legal foot-by">Powered by Mills Digital Pty Ltd</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var burger=document.getElementById('burger'),nav=document.getElementById('nav');
+  if(!burger||!nav)return;
+  function setOpen(o){
+    nav.dataset.open=o?'true':'false';
+    burger.setAttribute('aria-expanded',o?'true':'false');
+    burger.textContent=o?'Close':'Menu';
+  }
+  burger.addEventListener('click',function(){setOpen(nav.dataset.open!=='true')});
+  nav.addEventListener('click',function(e){if(e.target.tagName==='A')setOpen(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')setOpen(false)});
+})();
+
+(function(){
+
+  /* Shows are kept in data/shows.json so they can be edited without
+     touching any code. Bandsintown replaces them once a key is set. */
+
+  var list = document.getElementById('giglist');
+  var none = document.getElementById('no-dates');
+  var tba  = document.getElementById('tba');
+  if(!list) return;
+
+  var DAY   = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  var MONTH = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+  function when(iso){
+    if(!iso) return '';
+    var d = new Date(iso);
+    if(isNaN(d)) return '';
+    return DAY[d.getDay()] + ' ' + d.getDate() + ' ' + MONTH[d.getMonth()] + ' ' + d.getFullYear();
+  }
+
+  function place(show){
+    return [show.city, show.region, show.country].filter(Boolean).join(', ');
+  }
+
+  function render(shows){
+    list.innerHTML = '';
+    shows.forEach(function(show){
+      var li = document.createElement('li');
+      li.className = 'gig';
+
+      var date = document.createElement('span');
+      date.className = 'gig__date';
+      date.textContent = when(show.datetime || show.date);
+
+      var where = document.createElement('div');
+      where.className = 'gig__where';
+      var venue = document.createElement('p');
+      venue.className = 'gig__venue';
+      venue.textContent = show.venue || 'Venue TBA';
+      var city = document.createElement('p');
+      city.className = 'gig__city';
+      city.textContent = place(show);
+      where.appendChild(venue);
+      if(city.textContent) where.appendChild(city);
+
+      li.appendChild(date);
+      li.appendChild(where);
+
+      if(show.tickets){
+        var a = document.createElement('a');
+        a.className = 'gig__tickets';
+        a.href = show.tickets;
+        a.target = '_blank';
+        a.rel = 'noopener';
+        a.textContent = 'Tickets';
+        li.appendChild(a);
+      }
+
+      list.appendChild(li);
+    });
+
+    list.hidden = false;
+    if(none) none.hidden = true;
+    if(tba)  tba.hidden = true;
+  }
+
+  // 1. shows entered by hand, from data/shows.json
+  fetch('data/shows.json', {cache:'no-cache'})
+    .then(function(r){ return r.ok ? r.json() : null; })
+    .then(function(shows){
+      if(!Array.isArray(shows)) return;
+      var real = shows.filter(function(x){ return x && x.date && x.venue; });
+      if(real.length) render(real);
+    })
+    .catch(function(){ /* keep the "To Be Announced" fallback */ });
+
+  // 2. Bandsintown replaces them once a key is in place
+  fetch('/api/tour-dates')
+    .then(function(r){ return r.ok ? r.json() : null; })
+    .then(function(data){
+      if(data && Array.isArray(data.shows) && data.shows.length) render(data.shows);
+    })
+    .catch(function(){ /* keep whatever is already on the page */ });
+})();
+</script>
+</body>
+</html>
