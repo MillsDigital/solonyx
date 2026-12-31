@@ -113,16 +113,16 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--rune-lit);outline-o
   display:inline-block;
   font-family:var(--display);
   font-weight:600;
-  font-size:.92rem;
+  font-size:.74rem;
   letter-spacing:.06em;
   text-decoration:none;
-  color:#121212;
-  background:var(--bone);
+  color:var(--bone);
+  background:var(--rune);
   border:2px solid var(--rune);
-  padding:.55rem 1.5rem;
+  padding:.44rem 1.2rem;
   transition:background .25s,color .25s;
 }
-.listen:hover,.listen:focus-visible{background:var(--rune);color:var(--bone)}
+.listen:hover,.listen:focus-visible{background:var(--rune-lit);color:var(--bone)}
 
 /* ---------- socials ---------- */
 .socials{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem 1.6rem}
@@ -532,17 +532,17 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--rune-lit);outline-o
   align-self:flex-start;
   font-family:var(--display);
   font-weight:600;
-  font-size:.92rem;
+  font-size:.74rem;
   letter-spacing:.14em;
   text-transform:uppercase;
-  color:#121212;
-  background:var(--bone);
+  color:var(--bone);
+  background:var(--rune);
   border:2px solid var(--rune);
-  padding:.7rem 2rem;
+  padding:.56rem 1.6rem;
   cursor:pointer;
   transition:background .25s,color .25s;
 }
-.submit:hover,.submit:focus-visible{background:var(--rune);color:var(--bone)}
+.submit:hover,.submit:focus-visible{background:var(--rune-lit);color:var(--bone)}
 .submit[disabled]{opacity:.6;cursor:default}
 
 .form-note{
