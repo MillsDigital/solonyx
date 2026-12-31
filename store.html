@@ -40,10 +40,84 @@
 
   <section class="wrap column release" aria-labelledby="merch-h">
     <h2 class="section-title" id="merch-h">Merch</h2>
-    <div>
-      <p class="copy">CDs, shirts and hoodies are available at every Sol Onyx show. The online store is on its way — until then, email <a href="mailto:info@solonyx.com.au">info@solonyx.com.au</a> for anything you want posted.</p>
+
+    <div class="products">
+      <article class="product" data-id="sol-onyx-tee" data-name="Sol Onyx Tee" data-price="35">
+        <div>
+          <div class="product__view">
+            <img src="img/store/sol-onyx-tee-front.jpg" alt="Sol Onyx tee, front" width="765" height="806" data-side="front">
+            <img src="img/store/sol-onyx-tee-back.jpg" alt="Sol Onyx tee, back" width="766" height="806" data-side="back" hidden>
+          </div>
+          <div class="product__sides">
+            <button type="button" class="side-btn" data-show="front" aria-pressed="true">Front</button>
+            <button type="button" class="side-btn" data-show="back" aria-pressed="false">Back</button>
+          </div>
+        </div>
+        <div>
+          <h3 class="product__name">Sol Onyx Tee</h3>
+          <p class="product__price">$35.00 AUD</p>
+          <p class="product__meta">Black tee. Wordmark front, sun emblem back.</p>
+        </div>
+        <div class="picker">
+          <div class="field">
+            <label for="size-sol-onyx-tee">Size</label>
+            <select id="size-sol-onyx-tee" class="js-size">
+              <option>Small</option><option>Medium</option><option>Large</option>
+              <option>XL</option><option>2XL</option><option>3XL</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="qty-sol-onyx-tee">Qty</label>
+            <input id="qty-sol-onyx-tee" class="js-qty" type="number" min="1" max="20" value="1" inputmode="numeric">
+          </div>
+          <button type="button" class="add-btn js-add">Add</button>
+        </div>
+      </article>
+
+      <article class="product" data-id="aqua-atra-tee" data-name="Aqua Atra Tee" data-price="39">
+        <div>
+          <div class="product__view">
+            <img src="img/store/aqua-atra-tee-front.jpg" alt="Aqua Atra tee, front" width="762" height="806" data-side="front">
+            <img src="img/store/aqua-atra-tee-back.jpg" alt="Aqua Atra tee, back" width="762" height="806" data-side="back" hidden>
+          </div>
+          <div class="product__sides">
+            <button type="button" class="side-btn" data-show="front" aria-pressed="true">Front</button>
+            <button type="button" class="side-btn" data-show="back" aria-pressed="false">Back</button>
+          </div>
+        </div>
+        <div>
+          <h3 class="product__name">Aqua Atra Tee</h3>
+          <p class="product__price">$39.00 AUD</p>
+          <p class="product__meta">Black tee. Aqua Atra emblem front, EP artwork back.</p>
+        </div>
+        <div class="picker">
+          <div class="field">
+            <label for="size-aqua-atra-tee">Size</label>
+            <select id="size-aqua-atra-tee" class="js-size">
+              <option>Small</option><option>Medium</option><option>Large</option>
+              <option>XL</option><option>2XL</option><option>3XL</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="qty-aqua-atra-tee">Qty</label>
+            <input id="qty-aqua-atra-tee" class="js-qty" type="number" min="1" max="20" value="1" inputmode="numeric">
+          </div>
+          <button type="button" class="add-btn js-add">Add</button>
+        </div>
+      </article>
     </div>
-    <p class="out-now">Coming Soon</p>
+  </section>
+
+  <section class="wrap column release" aria-labelledby="cart-h">
+    <div class="cart">
+      <h3 id="cart-h">Your Order</h3>
+      <p class="cart__empty" id="cart-empty">Nothing added yet.</p>
+      <ul class="cart__list" id="cart-list" hidden></ul>
+      <p class="cart__total" id="cart-total" hidden><span>Total</span><span id="cart-sum">$0.00</span></p>
+      <button type="button" class="submit" id="checkout" hidden>Checkout</button>
+      <p class="form-note" id="cart-note" hidden></p>
+    </div>
+    <p class="product__meta">Postage is calculated at checkout. Shirts are printed to order and posted direct.</p>
   </section>
 
   <section class="wrap column release" aria-labelledby="music-h">
@@ -86,6 +160,117 @@
   burger.addEventListener('click',function(){setOpen(nav.dataset.open!=='true')});
   nav.addEventListener('click',function(e){if(e.target.tagName==='A')setOpen(false)});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')setOpen(false)});
+})();
+
+(function(){
+  // front / back switcher
+  document.querySelectorAll('.product').forEach(function(card){
+    card.querySelectorAll('.side-btn').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var want = btn.dataset.show;
+        card.querySelectorAll('.product__view img').forEach(function(img){
+          img.hidden = img.dataset.side !== want;
+        });
+        card.querySelectorAll('.side-btn').forEach(function(b){
+          b.setAttribute('aria-pressed', String(b === btn));
+        });
+      });
+    });
+  });
+
+  // cart
+  var list  = document.getElementById('cart-list');
+  var empty = document.getElementById('cart-empty');
+  var totalRow = document.getElementById('cart-total');
+  var sumEl = document.getElementById('cart-sum');
+  var payBtn = document.getElementById('checkout');
+  var note  = document.getElementById('cart-note');
+  var cart  = [];
+
+  try {
+    var saved = localStorage.getItem('solonyx-cart');
+    if (saved) cart = JSON.parse(saved) || [];
+  } catch (e) { cart = []; }
+
+  function persist(){
+    try { localStorage.setItem('solonyx-cart', JSON.stringify(cart)); } catch (e) {}
+  }
+
+  function money(n){ return '$' + n.toFixed(2); }
+
+  function draw(){
+    list.innerHTML = '';
+    var sum = 0;
+
+    cart.forEach(function(line, i){
+      sum += line.price * line.qty;
+      var li = document.createElement('li');
+      li.className = 'cart__row';
+
+      var what = document.createElement('span');
+      what.textContent = line.name + ' — ' + line.size + ' × ' + line.qty;
+
+      var cost = document.createElement('span');
+      cost.textContent = money(line.price * line.qty);
+
+      var drop = document.createElement('button');
+      drop.type = 'button';
+      drop.className = 'cart__drop';
+      drop.setAttribute('aria-label', 'Remove ' + line.name + ' ' + line.size);
+      drop.textContent = '\u00d7';
+      drop.addEventListener('click', function(){ cart.splice(i,1); persist(); draw(); });
+
+      li.appendChild(what); li.appendChild(cost); li.appendChild(drop);
+      list.appendChild(li);
+    });
+
+    var any = cart.length > 0;
+    list.hidden = !any;
+    totalRow.hidden = !any;
+    payBtn.hidden = !any;
+    empty.hidden = any;
+    sumEl.textContent = money(sum);
+  }
+
+  document.querySelectorAll('.js-add').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var card = btn.closest('.product');
+      var size = card.querySelector('.js-size').value;
+      var qty  = Math.max(1, Math.min(20, parseInt(card.querySelector('.js-qty').value, 10) || 1));
+      var id   = card.dataset.id;
+
+      var found = cart.find(function(l){ return l.id === id && l.size === size; });
+      if (found) { found.qty = Math.min(20, found.qty + qty); }
+      else {
+        cart.push({ id:id, name:card.dataset.name, size:size,
+                    qty:qty, price:parseFloat(card.dataset.price) });
+      }
+      persist(); draw();
+      note.hidden = true;
+    });
+  });
+
+  payBtn.addEventListener('click', function(){
+    payBtn.disabled = true;
+    note.textContent = 'Opening secure checkout…';
+    note.hidden = false;
+
+    fetch('/api/checkout', {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ items: cart })
+    }).then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(data){
+        if (data && data.url) { window.location.href = data.url; return; }
+        throw new Error('no session');
+      })
+      .catch(function(){
+        payBtn.disabled = false;
+        note.textContent = 'Checkout is not switched on yet. To order in the meantime, email info@solonyx.com.au with the items and sizes above.';
+      });
+  });
+
+  draw();
 })();
 </script>
 </body>
