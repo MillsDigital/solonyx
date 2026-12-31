@@ -21,6 +21,7 @@ collections:
             label: Shows
             label_singular: Show
             widget: list
+            required: false
             fields:
               - { name: date, label: Date, widget: datetime, format: "YYYY-MM-DDTHH:mm:ss" }
               - { name: venue, label: Venue, widget: string }
@@ -28,3 +29,25 @@ collections:
               - { name: region, label: Region, widget: string, required: false }
               - { name: country, label: Country, widget: string, required: false }
               - { name: tickets, label: Ticket link, widget: string, required: false }
+
+  - name: store
+    label: Store
+    files:
+      - name: products
+        label: Products
+        file: data/products.json
+        fields:
+          - name: products
+            label: Products
+            label_singular: Product
+            widget: list
+            required: false
+            fields:
+              - { name: id, label: ID, widget: string, hint: "Lowercase letters and hyphens only" }
+              - { name: name, label: Name, widget: string }
+              - { name: price, label: Price (AUD), widget: number, value_type: float, min: 0 }
+              - { name: description, label: Description, widget: text }
+              - { name: sizes, label: Sizes, widget: list, field: { name: size, label: Size, widget: string } }
+              - { name: front, label: Front image, widget: image }
+              - { name: back, label: Back image, widget: image }
+              - { name: soldOut, label: Sold out, widget: boolean, default: false }

@@ -1,0 +1,38 @@
+{
+  "products": [
+    {
+      "id": "sol-onyx-tee",
+      "name": "Sol Onyx Tee",
+      "price": 35,
+      "description": "Black tee. Wordmark front, sun emblem back.",
+      "sizes": [
+        "Small",
+        "Medium",
+        "Large",
+        "XL",
+        "2XL",
+        "3XL"
+      ],
+      "front": "img/store/sol-onyx-tee-front.jpg",
+      "back": "img/store/sol-onyx-tee-back.jpg",
+      "soldOut": false
+    },
+    {
+      "id": "aqua-atra-tee",
+      "name": "Aqua Atra Tee",
+      "price": 39,
+      "description": "Black tee. Aqua Atra emblem front, EP artwork back.",
+      "sizes": [
+        "Small",
+        "Medium",
+        "Large",
+        "XL",
+        "2XL",
+        "3XL"
+      ],
+      "front": "img/store/aqua-atra-tee-front.jpg",
+      "back": "img/store/aqua-atra-tee-back.jpg",
+      "soldOut": false
+    }
+  ]
+}
