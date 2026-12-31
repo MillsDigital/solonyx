@@ -1,10 +1,10 @@
 {
   "shows": [
     {
-      "date": "",
-      "venue": "",
-      "city": "",
-      "region": "",
+      "date": "2026-12-31T21:00:00",
+      "venue": "Brigfhtside",
+      "city": "Brisbane",
+      "region": "QLD",
       "country": "Australia",
       "tickets": ""
     }
