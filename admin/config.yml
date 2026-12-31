@@ -25,4 +25,6 @@ collections:
               - { name: date, label: Date, widget: datetime, format: "YYYY-MM-DDTHH:mm:ss" }
               - { name: venue, label: Venue, widget: string }
               - { name: city, label: City, widget: string }
+              - { name: region, label: Region, widget: string, required: false }
+              - { name: country, label: Country, widget: string, required: false }
               - { name: tickets, label: Ticket link, widget: string, required: false }

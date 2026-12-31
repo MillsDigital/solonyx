@@ -65,6 +65,7 @@ export default async (req) => {
 (function(){
   var theAccessToken = ${token};
   window.addEventListener('message', function(event){
+    if (event.origin !== 'https://solonyx.com.au' || event.source !== window.opener) return;
     window.opener.postMessage('authorization:github:success:' + JSON.stringify({ token: theAccessToken, provider: 'github' }), event.origin);
   });
   window.opener.postMessage('authorizing:github', '*');
