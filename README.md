@@ -6,7 +6,7 @@ Static site. No build step: Netlify serves these files as they are.
 index · about · media · epk · tour · contact · store
 
 ## Editing tour dates
-`data/shows.json` — one entry per show:
+`data/shows.json` — one entry per show, inside the `shows` list (or edit at /admin):
 
     { "date":"2027-02-14T20:00:00", "venue":"The Zoo", "city":"Brisbane",
       "region":"QLD", "country":"Australia", "tickets":"https://..." }

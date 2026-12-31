@@ -1,0 +1,28 @@
+backend:
+  name: github
+  repo: MillsDigital/solonyx
+  branch: main
+  base_url: https://solonyx.com.au
+  auth_endpoint: oauth
+
+site_url: https://solonyx.com.au
+media_folder: img/store
+public_folder: img/store
+
+collections:
+  - name: gigs
+    label: Gigs
+    files:
+      - name: shows
+        label: Tour dates
+        file: data/shows.json
+        fields:
+          - name: shows
+            label: Shows
+            label_singular: Show
+            widget: list
+            fields:
+              - { name: date, label: Date, widget: datetime, format: "YYYY-MM-DDTHH:mm:ss" }
+              - { name: venue, label: Venue, widget: string }
+              - { name: city, label: City, widget: string }
+              - { name: tickets, label: Ticket link, widget: string, required: false }

@@ -1,10 +1,12 @@
-[
-  {
-    "date": "",
-    "venue": "",
-    "city": "",
-    "region": "",
-    "country": "Australia",
-    "tickets": ""
-  }
-]
+{
+  "shows": [
+    {
+      "date": "",
+      "venue": "",
+      "city": "",
+      "region": "",
+      "country": "Australia",
+      "tickets": ""
+    }
+  ]
+}

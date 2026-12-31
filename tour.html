@@ -154,7 +154,8 @@
   // 1. shows entered by hand, from data/shows.json
   fetch('data/shows.json', {cache:'no-cache'})
     .then(function(r){ return r.ok ? r.json() : null; })
-    .then(function(shows){
+    .then(function(data){
+      var shows = data && data.shows;
       if(!Array.isArray(shows)) return;
       var real = shows.filter(function(x){ return x && x.date && x.venue; });
       if(real.length) render(real);
