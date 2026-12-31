@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Terms · Sol Onyx</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/site.css">
+<style>
+  :root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+  body{margin:0}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="media.html">Media</a>
+      <a href="epk.html">EPK</a>
+      <a href="tour.html">Tour</a>
+      <a href="contact.html">Contact</a>
+      <a href="store.html">Store</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="wrap column stage">
+    <img class="sun" src="img/sun.png" alt="" aria-hidden="true" width="560" height="560">
+    <h1 class="page-title">Terms</h1>
+  </section>
+
+  <section class="wrap column release">
+    <div class="contact-form">
+      <div>
+        <p>Last updated 31 December 2026</p>
+        <p>These terms apply when you buy from solonyx.com.au. The seller is Mills Digital Pty Ltd, trading as Sol Onyx, in Brisbane, Australia. Contact <a href="mailto:info@solonyx.com.au">info@solonyx.com.au</a>.</p>
+      </div>
+
+      <div>
+        <h2 class="section-title">Prices</h2>
+        <p>Prices are in Australian dollars. Postage is added at checkout and shown to you before you pay.</p>
+      </div>
+
+      <div>
+        <h2 class="section-title">Delivery</h2>
+        <p>We post within Australia only at present.</p>
+      </div>
+
+      <div>
+        <h2 class="section-title">Printed to order</h2>
+        <p>Your shirt is printed after you buy it, dispatched within 5 business days, and sent by standard post.</p>
+      </div>
+
+      <div>
+        <h2 class="section-title">Change of mind</h2>
+        <p>Because each shirt is printed specifically for you, we can't offer a refund if you simply change your mind.</p>
+      </div>
+
+      <div>
+        <h2 class="section-title">Wrong size</h2>
+        <p>We'll exchange your shirt for a different size within 30 days of delivery, as long as it's unworn, unwashed and in its original condition. Email <a href="mailto:info@solonyx.com.au">info@solonyx.com.au</a> first. You cover the postage to send it back to us; we cover the postage to send your replacement.</p>
+      </div>
+
+      <div>
+        <h2 class="section-title">Faulty, wrong, or not as described</h2>
+        <p>You have rights under Australian Consumer Law that these terms do not limit or exclude. If your order arrives faulty, isn't what you ordered, or isn't as described, contact us and we'll put it right with a replacement or a refund.</p>
+      </div>
+
+      <div>
+        <h2 class="section-title">If we can't fulfil your order</h2>
+        <p>If we can't fulfil your order for any reason, we'll refund you in full.</p>
+      </div>
+
+      <div>
+        <h2 class="section-title">Payment</h2>
+        <p>Payment is handled by Stripe. We don't store your card details.</p>
+      </div>
+
+      <div>
+        <h2 class="section-title">Governing law</h2>
+        <p>These terms are governed by the law of Queensland, Australia.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <p class="foot-legal">© 2026 Sol Onyx · <a href="mailto:info@solonyx.com.au">info@solonyx.com.au</a></p>
+    <p class="foot-legal foot-by"><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></p>
+    <p class="foot-legal foot-by">Powered by Mills Digital Pty Ltd</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var burger=document.getElementById('burger'),nav=document.getElementById('nav');
+  if(!burger||!nav)return;
+  function setOpen(o){
+    nav.dataset.open=o?'true':'false';
+    burger.setAttribute('aria-expanded',o?'true':'false');
+    burger.textContent=o?'Close':'Menu';
+  }
+  burger.addEventListener('click',function(){setOpen(nav.dataset.open!=='true')});
+  nav.addEventListener('click',function(e){if(e.target.tagName==='A')setOpen(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')setOpen(false)});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Privacy · Sol Onyx</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/site.css">
+<style>
+  :root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+  body{margin:0}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="media.html">Media</a>
+      <a href="epk.html">EPK</a>
+      <a href="tour.html">Tour</a>
+      <a href="contact.html">Contact</a>
+      <a href="store.html">Store</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="wrap column stage">
+    <img class="sun" src="img/sun.png" alt="" aria-hidden="true" width="560" height="560">
+    <h1 class="page-title">Privacy</h1>
+  </section>
+
+  <section class="wrap column release">
+    <div class="contact-form">
+      <div>
+        <p>Last updated 31 December 2026</p>
+        <p>Sol Onyx is operated by Mills Digital Pty Ltd. If you have any questions about this policy, email <a href="mailto:info@solonyx.com.au">info@solonyx.com.au</a>.</p>
+      </div>
+
+      <div>
+        <h2 class="section-title">What we collect</h2>
+        <p>When you buy something, we collect your name, email address, delivery address and what you ordered. When you use the contact form, we collect your name, email address, your phone number if you give it, and your message.</p>
+      </div>
+
+      <div>
+        <h2 class="section-title">Your card details never reach us</h2>
+        <p>Payments are handled entirely by Stripe. Your card number goes directly to them and is never seen or stored by this website.</p>
+      </div>
+
+      <div>
+        <h2 class="section-title">Your shopping cart</h2>
+        <p>Your cart is stored by your own browser, on your own device. Nothing is sent to us until you go to checkout.</p>
+      </div>
+
+      <div>
+        <h2 class="section-title">We don't track you</h2>
+        <p>There is no analytics or advertising tracking on this site.</p>
+      </div>
+
+      <div>
+        <h2 class="section-title">Who we share with</h2>
+        <p>Stripe, to take payment. Our printing and fulfilment partner, who receives your name, delivery address and what you ordered so they can print and post it. Netlify, who host the site. Nobody else — we don't sell, rent or trade your details.</p>
+      </div>
+
+      <div>
+        <h2 class="section-title">How long we keep it</h2>
+        <p>Order records are kept for five years, as Australian tax law requires. Contact form messages are kept only as long as we need them to answer you.</p>
+      </div>
+
+      <div>
+        <h2 class="section-title">Your choices</h2>
+        <p>Email <a href="mailto:info@solonyx.com.au">info@solonyx.com.au</a> to ask what we hold about you, to correct it, or to ask us to delete it where we aren't legally required to keep it.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <p class="foot-legal">© 2026 Sol Onyx · <a href="mailto:info@solonyx.com.au">info@solonyx.com.au</a></p>
+    <p class="foot-legal foot-by"><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></p>
+    <p class="foot-legal foot-by">Powered by Mills Digital Pty Ltd</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var burger=document.getElementById('burger'),nav=document.getElementById('nav');
+  if(!burger||!nav)return;
+  function setOpen(o){
+    nav.dataset.open=o?'true':'false';
+    burger.setAttribute('aria-expanded',o?'true':'false');
+    burger.textContent=o?'Close':'Menu';
+  }
+  burger.addEventListener('click',function(){setOpen(nav.dataset.open!=='true')});
+  nav.addEventListener('click',function(e){if(e.target.tagName==='A')setOpen(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')setOpen(false)});
+})();
+</script>
+</body>
+</html>
