@@ -31,7 +31,7 @@
         "3XL"
       ],
       "front": "img/store/aqua-atra-tee-front.jpg",
-      "back": "img/store/aqua-atra-tee-back.jpg",
+      "back": "/img/store/aqua-atra-tee-front.jpg",
       "soldOut": false
     }
   ]
