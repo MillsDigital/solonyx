@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Order received · Sol Onyx</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/site.css">
+<style>
+  :root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+  body{margin:0}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="media.html">Media</a>
+      <a href="epk.html">EPK</a>
+      <a href="tour.html">Tour</a>
+      <a href="contact.html">Contact</a>
+      <a href="store.html">Store</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="wrap column stage">
+    <h1 class="page-title">Thank You</h1>
+    <img class="sun" src="img/sun.png" alt="" aria-hidden="true" width="560" height="560">
+  </section>
+
+  <section class="wrap column release">
+    <p class="copy">Thank you for your order.</p>
+    <p class="copy">A confirmation email is on its way. Your shirt is printed to order and posted direct to you.</p>
+    <div class="btn-row">
+      <a class="listen" href="store.html">Back to Store</a>
+      <a class="listen" href="index.html">Home</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <p class="foot-legal">© 2026 Sol Onyx · <a href="mailto:info@solonyx.com.au">info@solonyx.com.au</a></p>
+    <p class="foot-legal foot-by">Powered by Mills Digital Pty Ltd</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var burger=document.getElementById('burger'),nav=document.getElementById('nav');
+  if(!burger||!nav)return;
+  function setOpen(o){
+    nav.dataset.open=o?'true':'false';
+    burger.setAttribute('aria-expanded',o?'true':'false');
+    burger.textContent=o?'Close':'Menu';
+  }
+  burger.addEventListener('click',function(){setOpen(nav.dataset.open!=='true')});
+  nav.addEventListener('click',function(e){if(e.target.tagName==='A')setOpen(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')setOpen(false)});
+})();
+
+try { localStorage.removeItem('solonyx-cart'); } catch (e) {}
+</script>
+</body>
+</html>

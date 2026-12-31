@@ -51,3 +51,18 @@ collections:
               - { name: front, label: Front image, widget: image }
               - { name: back, label: Back image, widget: image }
               - { name: soldOut, label: Sold out, widget: boolean, default: false }
+
+  - name: settings
+    label: Settings
+    files:
+      - name: settings
+        label: Postage
+        file: data/settings.json
+        fields:
+          - name: postage
+            label: Postage (AUD)
+            widget: object
+            fields:
+              - { name: single, label: "Postage for 1 item", widget: number, value_type: float, min: 0 }
+              - { name: upToThree, label: "Postage for 2 to 3 items", widget: number, value_type: float, min: 0 }
+              - { name: fourOrMore, label: "Postage for 4 or more items", widget: number, value_type: float, min: 0 }

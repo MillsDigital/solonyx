@@ -239,10 +239,14 @@
     note.textContent = 'Opening secure checkout…';
     note.hidden = false;
 
+    // only what was chosen: the server works out every price
+    var lines = cart.map(function(l){ return { id:l.id, size:l.size, quantity:l.qty }; });
+
     fetch('/api/checkout', {
       method:'POST',
       headers:{'Content-Type':'application/json'},
-      body: JSON.stringify({ items: cart })
+      body: JSON.stringify(lines),
+      signal: window.AbortSignal && AbortSignal.timeout ? AbortSignal.timeout(20000) : undefined
     }).then(function(r){ return r.ok ? r.json() : null; })
       .then(function(data){
         if (data && data.url) { window.location.href = data.url; return; }
@@ -250,8 +254,13 @@
       })
       .catch(function(){
         payBtn.disabled = false;
-        note.textContent = 'Checkout is not switched on yet. To order in the meantime, email info@solonyx.com.au with the items and sizes above.';
+        note.textContent = 'Sorry, checkout could not be opened. Reload the page and try again, or email info@solonyx.com.au with your items and sizes.';
       });
+  });
+
+  // coming back from Stripe with the Back button restores the page as it was left
+  window.addEventListener('pageshow', function(e){
+    if (e.persisted) { payBtn.disabled = false; note.hidden = true; }
   });
 
   fetch('data/products.json', {cache:'no-cache'})

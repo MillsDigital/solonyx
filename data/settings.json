@@ -1,0 +1,7 @@
+{
+  "postage": {
+    "single": 12,
+    "upToThree": 16,
+    "fourOrMore": 22
+  }
+}
